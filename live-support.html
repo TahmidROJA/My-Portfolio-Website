@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Support AI</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Chatbox Container */
+        .chat-container {
+            width: 400px;
+            max-width: 90%;
+            height: 600px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .chat-header {
+            background: #007bff;
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        /* Message Body */
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 75%;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .user-message {
+            background: #007bff;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        .ai-message {
+            background: #e9ecef;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        /* Input Area */
+        .chat-input-area {
+            display: flex;
+            border-top: 1px solid #dee2e6;
+            padding: 10px;
+            background: #fff;
+        }
+
+        #user-input {
+            flex: 1;
+            border: 1px solid #ced4da;
+            border-radius: 20px;
+            padding: 10px 15px;
+            outline: none;
+            font-size: 0.95rem;
+        }
+
+        #send-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            margin-left: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        #send-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">Live Support AI</div>
+    <div class="chat-messages" id="chat-messages">
+        <div class="message ai-message">Hello! I am your Live Support Assistant. How can I help you today?</div>
+    </div>
+    <div class="chat-input-area">
+        <input type="text" id="user-input" placeholder="Type your question here..." autocomplete="off">
+        <button id="send-btn">→</button>
+    </div>
+</div>
+
+<script>
+    // --- KNOWLEDGE BASE (The AI's Brain) ---
+    // You can add as many keywords and answers here as you like.
+    const knowledgeBase = {
+        "hello": "Hi there! Welcome to support. How can I assist you today?",
+        "hi": "Hello! How can I help you today?",
+        "hours": "Our business hours are Monday to Friday, 9 AM to 5 PM EST.",
+        "pricing": "Our basic plan starts at $19/month, and the premium plan is $49/month.",
+        "contact": "You can reach our human support team at support@example.com or call 1-800-555-0199.",
+        "refund": "We offer a 30-day money-back guarantee. If you're not satisfied, contact billing@example.com.",
+        "shipping": "Standard shipping takes 3-5 business days. Express shipping takes 1-2 business days.",
+        "default": "I'm sorry, I don't quite understand that question. Could you try rephrasing it? Or type 'contact' to get a human agent's details."
+    };
+
+    const chatMessages = document.getElementById('chat-messages');
+    const userInput = document.getElementById('user-input');
+    const sendBtn = document.getElementById('send-btn');
+
+    // Function to handle sending messages
+    function sendMessage() {
+        const text = userInput.value.trim();
+        if (text === "") return;
+
+        // 1. Render User Message
+        appendMessage(text, 'user-message');
+        userInput.value = "";
+
+        // 2. Mock a "thinking" delay for realism
+        setTimeout(() => {
+            const reply = generateResponse(text);
+            appendMessage(reply, 'ai-message');
+        }, 600);
+    }
+
+    // Function to append message to the chat container
+    function appendMessage(text, className) {
+        const messageDiv = document.createElement('div');
+        messageDiv.classList.add('message', className);
+        messageDiv.innerText = text;
+        chatMessages.appendChild(messageDiv);
+        
+        // Auto-scroll to the bottom
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Function to process user text and find the best matching answer
+    function generateResponse(userText) {
+        // Clean up text: convert to lowercase and remove punctuation
+        const cleanText = userText.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?]/g,"");
+        
+        // Look through the knowledge base keys to see if any are included in user query
+        for (const key in knowledgeBase) {
+            if (cleanText.includes(key)) {
+                return knowledgeBase[key];
+            }
+        }
+        
+        // Fallback if no matching keywords are found
+        return knowledgeBase["default"];
+    }
+
+    // Event Listeners
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    });
+</script>
+
+</body>
+</html>

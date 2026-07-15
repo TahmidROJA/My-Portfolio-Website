@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Register</title>
+    <!-- Link to Google Fonts & Boxicons (from your index.html) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="login-register.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-box">
+            <!-- Login Form -->
+            <div class="form-container login-container active">
+                <form id="login-form">
+                    <h2>Login</h2>
+                    <div class="input-box">
+                        <input type="email" id="login-email" required placeholder=" ">
+                        <label>Email</label>
+                        <i class='bx bxs-user'></i>
+                    </div>
+                    <div class="input-box">
+                        <input type="password" id="login-password" required placeholder=" ">
+                        <label>Password</label>
+                        <i class='bx bxs-lock-alt' ></i>
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                    <p class="switch-text">Don't have an account? <a href="#" id="to-register">Register</a></p>
+                </form>
+            </div>
+
+            <!-- Register Form -->
+            <div class="form-container register-container">
+                <form id="register-form">
+                    <h2>Register</h2>
+                    <div class="input-box">
+                        <input type="text" id="reg-username" required placeholder=" ">
+                        <label>Username</label>
+                        <i class='bx bxs-user'></i>
+                    </div>
+                    <div class="input-box">
+                        <input type="email" id="reg-email" required placeholder=" ">
+                        <label>Email</label>
+                        <i class='bx bxs-envelope' ></i>
+                    </div>
+                    <div class="input-box">
+                        <input type="password" id="reg-password" required placeholder=" ">
+                        <label>Password</label>
+                        <i class='bx bxs-lock-alt' ></i>
+                    </div>
+                    <button type="submit" class="btn">Register</button>
+                    <p class="switch-text">Already have an account? <a href="#" id="to-login">Login</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase App and Auth SDKs (v10 modular syntax) -->
+    <script type="module" src="log-reg.js"></script>
+</body>
+</html>

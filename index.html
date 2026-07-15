@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="sendmoney.html">
+</head>
+<body>
+
+    <header class="header">
+        <a href="#home" class="logo">
+            Md. Tahmid <span>Faysal</span>
+        </a>
+
+        <i class="bx bx-menu" id="menu-icon"></i>
+
+        <nav class="navbar">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="test.html">Projects</a>
+            <a href="#contact">Contact</a>
+            
+        <a href="login-register.html" id="login-nav-btn">Login</a>
+        
+        <div id="user-profile-menu" style="display: none; align-items: center; cursor: pointer; margin-left: 15px;">
+            <img id="navbar-profile-pic" src="profile.png" alt="Profile" style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid #ff3c00; object-fit: cover;">
+        </div>
+        </nav>
+    </header>
+
+    <section class="home" id="home">    
+        <div class="home-content">
+            <h1>Hi, It's <span>Tahmid</span></h1>
+            <h3 class="text-animation">
+                I'm a <span></span>
+            </h3>
+            <p>I'm a student and at the same time an web designer, logo designer and CEO of OneCLick Zone. You can buy and sell products on our website <span>OCZ E-Commerce Zone</span>. And, can get many free offers and giveaways, too. So, please share and leave a like to our website (<span>Link is bio</span>). 💖</p>
+            
+            <div class="social-icons">
+                <a href="https://github.com/TahmidROJA">
+                    <i class="bx bxl-github"></i>
+                </a>
+                <a href="https://www.youtube.com/@GamerSuspense">
+                    <i class="bx bxl-youtube"></i>
+                </a>
+                <a href="https://www.instagram.com/gamersuspenseog/">
+                    <i class="bx bxl-instagram-alt"></i>
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61578519000996">
+                    <i class="bx bxl-facebook"></i>
+                </a>
+            </div>
+
+            <div class="btn-group">
+                <a class="btn" onclick="contactMe()">Hire</a>
+                <a href="test.html" class="btn">Visit Projects</a>
+            </div>
+        </div>
+
+        <div class="home-img">
+            <img src="Black and White Corporate MB Initial Logo.png" alt="">
+        </div>
+    </section>
+
+
+    <section class="about" id="about">
+        <div class="about-img">
+            <img src="Black and White Corporate MB Initial Logo.png" alt="">
+        </div>
+        <div class="about-content">
+            <h2 class="heading">About <span>Me</span></h2>
+            <h3 class="text-animation">
+                <span></span>
+            </h3>
+            <p>Hello, it's me Md. Tahmid Faysal. I am a student, currently reading in BBA Honours 2nd year, 2026. And also, I am a <span>YouTube</span> Content creator, Gamer & web designer. This is my bio. Thanks for reading. If you want to read more, please join our <span>discord.</span></p>
+            <a href="test.html" class="btn">Check my projects/skills</a>
+        </div>
+    </section>
+
+    <!-- Education Section (Enhanced Cards) -->
+    <section id="education" class="education hidden">
+        <h2 class="heading">My <span>Education</span><br><br></h2>
+        <div class="timeline">
+            <div class="timeline-item left">
+                <div class="portfolio-card timeline-card">
+                    <span class="date"><i class="fa-solid fa-calendar-days"></i> 2023-24</span>
+                    <h3>Bachelor of Business Administration</h3>
+                    <br>
+                    <p>University Name - Govt. Bulbul College, Pabna.</p>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="portfolio-card timeline-card">
+                    <span class="date"><i class="fa-solid fa-calendar-days"></i> 2021-23</span>
+                    <h3>Higher Secondary Education</h3>
+                    <br>
+                    <p>College Name - Govt. Edward College, Pabna.</p>
+                </div>
+            </div>
+            <div class="timeline-item left">
+                <div class="portfolio-card timeline-card">
+                    <span class="date"><i class="fa-solid fa-calendar-days"></i> 2020-21</span>
+                    <h3>Secondary School Education</h3>
+                    <br>
+                    <p>School Name - Shahid Mamun Mahmud Police Lines School & College, Rajshahi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h2 class="heading">Services</h2>
+
+        <div class="services-container">
+            <div class="service-box">
+                <div class="service-info">
+                    <i class="bx bxl-youtube"></i>
+                    <h4>Content Creator</h4>
+                    <p>If you are a gamer or likes gaming videoes, you can subscribe my channel. Here you can find games. Besides, comment us what your desires. We can try to solve these. Thanks. 💖</p>
+                </div>
+            </div>
+
+            <div class="service-box">
+                <div class="service-info">
+                    <i class="bx bx-code"></i>
+                    <h4>Frontend Development</h4>
+                    <p>This website made by Frontend Development from VS Code. If you want to learn codes, or website designing, you can hire or contact with us. We can provide a tutor for you.</p>
+                </div>
+            </div>
+
+            <div class="service-box">
+                <div class="service-info">
+                    <i class="bx bx-code-curly"></i>
+                    <h4>Backend Development</h4>
+                    <p>This website made by Backend Development from VS Code. If you want to learn codes, or website designing, you can hire or contact with us. We can provide a tutor for you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="contact" id="contact">
+        <h2 class="heading">Contact <span>Me</span></h2>
+
+        <form action="#">
+            <div class="input-group">
+                <div class="input-box">
+                    <input type="text" placeholder="Enter your Full Name" required>
+                    <input type="email" placeholder="Enter your email address" required>
+                </div>
+                <div class="input-box">
+                    <input type="number" placeholder="Enter your Phone Number" required>
+                    <input type="text" placeholder="Subject" required>
+                </div>
+            </div>
+
+            <div class="input-group-2">
+                <textarea name="" id="" cols="30" rows="10" placeholder="Your Message" required></textarea>
+                <input type="submit" value="Send Message" class="btn">
+            </div>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <div class="social">
+            <a href="#">
+                <i class="bx bxl-github"></i>
+            </a>
+            <a href="#">
+                <i class="bx bxl-linkedin-square"></i>
+            </a>
+            <a href="#">
+                <i class="bx bxl-instagram-alt"></i>
+            </a>
+            <a href="#">
+                <i class="bx bxl-twitter"></i>
+            </a>
+        </div>
+
+        <ul class="list">
+            <li>
+                <a href="live-support.html">Support</a>
+            </li>
+            <li>
+                <a href="#services">Services</a>
+            </li>
+            <li>
+                <a href="#about">About Me</a>
+            </li>
+            <li>
+                <a href="test.html">Projects</a>
+            </li>
+            <li>
+                <a href="#contact">Contact</a>
+            </li>
+        </ul>
+        <p class="copyright">
+            © Tahmid Faysal | All Rights Reserved 2024
+        </p>
+    </footer>
+
+    <!-- Add Firebase Scripts at the bottom of index.html -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    // Same Firebase config as before
+    const firebaseConfig = {
+    apiKey: "AIzaSyAPCM0STdkKpWvrTWjJIq86E2cab6ahsMc",
+    authDomain: "my-portfolio-ae9c9.firebaseapp.com",
+    projectId: "my-portfolio-ae9c9",
+    storageBucket: "my-portfolio-ae9c9.firebasestorage.app",
+    messagingSenderId: "423205372612",
+    appId: "1:423205372612:web:daccaac663a078cb89ff91",
+    measurementId: "G-8ELQLHZW56"
+  };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // Target the login anchor tag in navbar
+    // As seen in your IDE image: <a href="login-register.html">Login</a>
+    const loginNavButton = document.querySelector('nav.navbar a[href="login-register.html"]');
+
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            // Option A: Simply hide the Login button completely
+            if (loginNavButton) {
+                loginNavButton.style.display = "none";
+            }
+            
+            /* 
+            // Option B (Recommended): Change it to a "Logout" button
+            if (loginNavButton) {
+                loginNavButton.textContent = "Logout";
+                loginNavButton.href = "#";
+                loginNavButton.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    signOut(auth).then(() => {
+                        window.location.reload();
+                    });
+                });
+            }
+            */
+        } else {
+            // User is signed out, show the Login button
+            if (loginNavButton) {
+                loginNavButton.style.display = "block";
+            }
+        }
+    });
+</script>
+
+<!-- Google Gen AI SDK Module Connection -->
+<script type="importmap">
+  {
+    "imports": {
+      "@google/generative-ai": "https://esm.run/@google/generative-ai"
+    }
+  }
+</script>
+
+<!-- Google Gen AI SDK Module Connection -->
+<script type="importmap">
+  {
+    "imports": {
+      "@google/generative-ai": "https://esm.run/@google/generative-ai"
+    }
+  }
+</script>
+
+<script type="module">
+    // DOM Elements Setup
+    const aiSidebar = document.getElementById('ai-sidebar');
+    const aiFloatBtn = document.getElementById('ai-float-btn');
+    const closeAiBtn = document.getElementById('close-ai-btn');
+    const aiInputForm = document.getElementById('ai-input-form');
+    const aiUserInput = document.getElementById('ai-user-input');
+    const aiChatMessages = document.getElementById('ai-chat-messages');
+    const aiBackBtn = document.getElementById('ai-back-btn');
+
+    // Sidebar Toggling Control
+    aiFloatBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        aiSidebar.classList.add('open');
+    });
+
+    closeAiBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        aiSidebar.classList.remove('open');
+    });
+
+    aiBackBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    aiSidebar.classList.remove('open');
+});
+
+    // Helper to generate a new message bubble
+    function appendMessage(text, sender) {
+        const bubble = document.createElement('div');
+        bubble.classList.add('message', sender);
+        bubble.innerText = text;
+        aiChatMessages.appendChild(bubble);
+        aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+    }
+
+    // Interactive Pre-programmed Knowledge Base for Portfolio Visitors
+    // Interactive Pre-programmed Knowledge Base for Portfolio Visitors
+    function getRoboResponse(input) {
+        const query = input.toLowerCase();
+        
+        if (query.includes('hi') || query.includes('hello') || query.includes('hey') || query.includes('yo')) {
+            return "Hello! I am Robo6.0. I'm here to guide you through Md. Tahmid Faysal's digital ecosystem. Feel free to ask about his services, projects, or OneClick Zone!";
+        }
+        // FIX: Added keyword support for opening hours and availability queries
+        if (query.includes('hour') || query.includes('opening') || query.includes('time') || query.includes('available')) {
+            return "Tahmid operates OneClick Zone online 24/7! You can submit contract offers or project design inquiries anytime, and his digital systems or automated channels will reply instantly.";
+        }
+        if (query.includes('services') || query.includes('work') || query.includes('do')) {
+            return "Tahmid specializes in high-end Web Development, Premium Logo Design, Graphic Assets production, and Full-Stack configurations. He delivers flawless user journeys!";
+        }
+        if (query.includes('oneclick zone') || query.includes('ceo') || query.includes('company')) {
+            return "OneClick Zone is Tahmid's premier agency delivering professional branding, elite development solutions, and customized business software frameworks.";
+        }
+        if (query.includes('skills') || query.includes('tech') || query.includes('code')) {
+            return "Tahmid is highly proficient in Frontend UI environments (HTML5, CSS3 transitions, dynamic JavaScript), Backend Management systems (Firebase suite), and advanced Figma/Illustrator workflows.";
+        }
+        if (query.includes('contact') || query.includes('hire') || query.includes('email')) {
+            return "You can get in touch with Tahmid immediately via the Contact section below, or connect directly through his official Discord server integrated right here on the home portal!";
+        }
+        if (query.includes('project')) {
+            return "Tahmid has engineered numerous responsive applications, creative logo concepts, and UI blueprints. Click the 'Check my projects/skills' button to view his full live gallery!";
+        }
+        
+        // Catch-all response
+        return "That's an excellent question! As Tahmid's virtual agent, I can confirm he is open to contract work, full-stack website development, and logo redesigns. You can reach out directly via the form below!";
+    }
+
+    // Input processing handler
+    aiInputForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const userPrompt = aiUserInput.value.trim();
+        if (!userPrompt) return;
+
+        // 1. Post User bubble
+        appendMessage(userPrompt, 'user');
+        aiUserInput.value = ''; 
+
+        // 2. Simulate AI Processing latency
+        const loadingBubble = document.createElement('div');
+        loadingBubble.classList.add('message', 'assistant');
+        loadingBubble.innerText = "Robo6.0 is calculating...";
+        aiChatMessages.appendChild(loadingBubble);
+        aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+
+        setTimeout(() => {
+            // 3. Remove thinking text and print localized response cleanly
+            loadingBubble.innerText = getRoboResponse(userPrompt);
+        }, 600);
+    });
+</script>
+
+<div id="profile-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h2>User Profile</h2>
+        
+        <div class="profile-pic-container">
+            <img id="modal-profile-preview" src="profile.png" alt="Preview">
+            <label for="profile-pic-upload" class="upload-btn">
+                <i class='bx bxs-camera'>Change Photo</i> 
+            </label>
+            <input type="file" id="profile-pic-upload" accept="image/*" style="display: none;">
+        </div>
+
+        <form id="profile-form">
+            <div class="profile-input-box">
+                <label>Username</label>
+                <input type="text" id="profile-username" placeholder="Enter username">
+            </div>
+            <div class="profile-input-box">
+                <label>Email Address</label>
+                <input type="email" id="profile-email" placeholder="Enter email">
+            </div>
+            <div class="profile-input-box">
+                <label>New Password (Leave blank to keep current)</label>
+                <input type="password" id="profile-password" placeholder="Enter new password">
+            </div>
+            <button type="submit" class="save-profile-btn">Save Changes</button>
+        </form>
+        <button id="logout-btn" class="logout-btn">Log Out</button>
+    </div>
+</div>
+
+<!-- ROBO6.0 AI ASSISTANT SIDEBAR -->
+<div id="ai-sidebar" class="ai-sidebar">
+    <div class="ai-header">
+        <div class="ai-title-group">
+            <i class='bx bx-bot ai-bot-icon'></i>
+            <h3>Robo6.0 <span>AI</span></h3>
+        </div>
+        <button id="close-ai-btn" class="close-ai-btn">&times;</button>
+    </div>
+
+    <!-- Chat Messages Window -->
+    <div id="ai-chat-messages" class="ai-chat-messages">
+        <div class="message assistant">
+            Hi! I am Robo6.0, your 24/7 AI Assistant. How can I help you explore Tahmid's portfolio today?
+        </div>
+    </div>
+
+    <!-- Input Window with Back & Send Buttons -->
+    <form id="ai-input-form" class="ai-input-form">
+        <input type="text" id="ai-user-input" placeholder="Ask Robo6.0 anything..." required autocomplete="off">
+        
+        <!-- Dedicated Back Button to close the sidebar -->
+        <button type="button" id="ai-back-btn" class="ai-back-btn" title="Close Assistant">
+            <i class='bx bx-arrow-back'></i>
+        </button>
+        
+        <button type="submit" class="ai-send-btn">
+            <i class='bx bxs-send'></i>
+        </button>
+    </form>
+</div>
+
+<!-- FLOATING CHAT TRIGGER BUTTON -->
+<div id="ai-float-btn" class="ai-float-btn">
+    <i class='bx bx-chat bubble-icon'></i>
+    <span class="pulse-ring"></span>
+</div>
+</body>
+</html>
