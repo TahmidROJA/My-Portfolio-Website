@@ -55,46 +55,43 @@ document.getElementById('contact-form').addEventListener('submit', (e) => {
     e.target.reset();
 });
 
-document.addEventListener("DOMContentLoaded", () => {
-    const menuIcon = document.querySelector('#menu-icon');
-    const navbar = document.querySelector('.navbar');
-
-    if (menuIcon && navbar) {
-        // Reusable toggle function
-        const toggleMenu = (e) => {
-            e.preventDefault(); // Prevents ghost clicks on hybrid mobile devices
-            e.stopPropagation(); // Stops the click from bubbling to back layers
-            
-            menuIcon.classList.toggle('bx-x');
-            navbar.classList.toggle('active');
-        };
-
-        // Bind directly to both desktop clicks and mobile touch inputs
-        menuIcon.addEventListener('click', toggleMenu);
-        menuIcon.addEventListener('touchstart', toggleMenu, { passive: false });
-
-        // Close navbar cleanly when any inside links are tapped
-        const navLinks = document.querySelectorAll('.navbar a');
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                menuIcon.classList.remove('bx-x');
-                navbar.classList.remove('active');
-            });
-            link.addEventListener('touchstart', () => {
-                menuIcon.classList.remove('bx-x');
-                navbar.classList.remove('active');
-            });
-        });
+// Global execution functions that execute instantly when tapped on Android layout engines
+function toggleMobileMenu() {
+    var navbar = document.getElementById("mobileNavbar");
+    var menuIcon = document.getElementById("menu-icon");
+    
+    if (navbar && menuIcon) {
+        navbar.classList.toggle("active");
+        
+        // Instant visual string layout swaps
+        if (navbar.classList.contains("active")) {
+            menuIcon.classList.remove("bx-menu");
+            menuIcon.classList.add("bx-x");
+        } else {
+            menuIcon.classList.remove("bx-x");
+            menuIcon.classList.add("bx-menu");
+        }
     }
-});
+}
 
+function closeMobileMenu() {
+    var navbar = document.getElementById("mobileNavbar");
+    var menuIcon = document.getElementById("menu-icon");
+    
+    if (navbar && menuIcon) {
+        navbar.classList.remove("active");
+        menuIcon.classList.remove("bx-x");
+        menuIcon.classList.add("bx-menu");
+    }
+}
+
+// Keep the function in the global scope so the HTML onclick can find it
 function contactMe() {
-    // E-mail details :
-    const email = "tahmidfaysal03@gmail.com";
+    // Your email details
+    const email = "tahmidfaysal03@gmail.com"; // <-- Put your real email here!
     const subject = encodeURIComponent("Inquiry regarding hiring / project collaboration");
     const body = encodeURIComponent("Hi, I saw your portfolio and would like to discuss a project with you...");
     
-    // Opens the user's default mail client (Outlook, Mail, Gmail, etc.)
+    // Opens the user's default mail client
     window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
 }
-

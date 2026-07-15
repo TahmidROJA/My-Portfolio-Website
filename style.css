@@ -727,6 +727,81 @@ footer ul li{
 }
 
 
+@media (max-width: 768px) {
+    /* Guarantees icon visibility and a larger click hit-box on mobile screens */
+    #menu-icon {
+        display: block !important;
+        font-size: 2.5rem !important;
+        color: #ffffff !important;
+        cursor: pointer !important;
+        z-index: 99999 !important;
+    }
+
+    #menu-icon.bx-x {
+        color: #ff5722 !important;
+    }
+
+    /* Refined, compact, and cool dropdown drawer layout */
+    #mobileNavbar {
+        position: absolute !important;
+        top: 100% !important;
+        left: 5% !important; /* Center the box slightly on screen */
+        width: 90% !important; /* Compact box layout width instead of full screen stretch */
+        background-color: rgba(17, 24, 39, 0.98) !important; /* Deep modern card dark fill */
+        border-radius: 16px !important; /* Smooth rounded card corners */
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 0.5rem 0 !important; /* Tighter compact inner spacing */
+        
+        /* Premium Glow Accent Trim to match your project card styling */
+        border: 1px solid rgba(255, 87, 34, 0.4) !important;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 87, 34, 0.15) !important;
+
+        /* Visibility control settings */
+        opacity: 0 !important;
+        visibility: hidden !important;
+        max-height: 0 !important;
+        overflow: hidden !important;
+        transform: translateY(-10px) scale(0.95);
+        transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) !important; /* Snappy organic reveal animation */
+        z-index: 99998 !important;
+    }
+
+    /* Large, punchy mobile menu link styles */
+    #mobileNavbar a {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        padding: 0.95rem 0 !important; /* Significantly decreased box height gaps */
+        font-size: 1.4rem !important; /* Increased readable font sizing */
+        font-weight: 600 !important;
+        color: #ffffff !important;
+        text-decoration: none !important;
+        letter-spacing: 0.5px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.03) !important;
+        transition: color 0.2s ease, background-color 0.2s ease !important;
+    }
+
+    /* Clean divider removal for the last list element link option */
+    #mobileNavbar a:last-child {
+        border-bottom: none !important;
+    }
+
+    /* Dynamic interaction highlighting states */
+    #mobileNavbar a:hover, #mobileNavbar a.active {
+        color: #ff5722 !important;
+        background-color: rgba(255, 87, 34, 0.04) !important;
+    }
+
+    /* Active open animation trigger class */
+    #mobileNavbar.active {
+        opacity: 1 !important;
+        visibility: visible !important;
+        max-height: 320px !important; /* Tighter total bounding window frame limit */
+        transform: translateY(10px) scale(1); /* Smooth pop down positioning */
+    }
+}
+
 
 
 
@@ -1122,7 +1197,7 @@ footer ul li{
     right: -400px; /* Hidden offscreen initially */
     width: 380px;
     height: 100vh;
-    background: rgba(15, 15, 15, 0.85);
+    background: rgba(15, 15, 15, 0.95); /* Slightly darker for better readability */
     border-left: 1px solid rgba(255, 60, 0, 0.2);
     backdrop-filter: blur(20px);
     z-index: 1001;
@@ -1130,10 +1205,29 @@ footer ul li{
     flex-direction: column;
     box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
     transition: right 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+    overflow: hidden; /* Prevent sidebar itself from growing scrollbars */
 }
 
 .ai-sidebar.open {
     right: 0;
+}
+
+/* Custom Scrollbar Styling for Chat messages */
+.ai-chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.ai-chat-messages::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.ai-chat-messages::-webkit-scrollbar-thumb {
+    background: rgba(255, 60, 0, 0.3);
+    border-radius: 10px;
+}
+
+.ai-chat-messages::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 60, 0, 0.6);
 }
 
 /* Sidebar Header */
@@ -1183,10 +1277,11 @@ footer ul li{
 .ai-chat-messages {
     flex: 1;
     padding: 20px;
-    overflow-y: auto;
+    overflow-y: auto; /* Enables scrolling for messages */
     display: flex;
     flex-direction: column;
     gap: 15px;
+    height: calc(100vh - 170px); /* Constrains messages inside viewport */
 }
 
 /* Chat bubble styling */
@@ -1225,6 +1320,8 @@ footer ul li{
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     display: flex;
     gap: 10px;
+    background: #0f0f0f; /* Match sidebar background */
+    margin-top: auto; /* Push input form strictly to the bottom */
 }
 
 .ai-input-form input {
